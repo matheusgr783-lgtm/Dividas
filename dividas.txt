@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Minhas Dívidas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: auto;
+      padding: 20px;
+      background-color: #f4f4f4;
+    }
+    h1 {
+      text-align: center;
+    }
+    form {
+      margin-bottom: 20px;
+      background: white;
+      padding: 15px;
+      border-radius: 5px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: white;
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .info {
+      flex: 1;
+    }
+    .delete {
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      padding: 8px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📒 Minhas Dívidas</h1>
+
+  <form id="form">
+    <input type="text" id="descricao" placeholder="Descrição da dívida" required>
+    <input type="number" id="valor" placeholder="Valor (R$)" required>
+    <input type="date" id="data" required>
+    <button type="submit">Adicionar Dívida</button>
+  </form>
+
+  <ul id="lista-dividas"></ul>
+
+  <script>
+    const form = document.getElementById('form');
+    const lista = document.getElementById('lista-dividas');
+
+    let dividas = JSON.parse(localStorage.getItem('dividas')) || [];
+
+    function salvarDividas() {
+      localStorage.setItem('dividas', JSON.stringify(dividas));
+    }
+
+    function renderizarDividas() {
+      lista.innerHTML = '';
+      dividas.forEach((divida, index) => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <div class="info">
+            <strong>${divida.descricao}</strong><br>
+            Valor: R$ ${Number(divida.valor).toFixed(2)}<br>
+            Data: ${divida.data}
+          </div>
+          <button class="delete" onclick="removerDivida(${index})">X</button>
+        `;
+        lista.appendChild(li);
+      });
+    }
+
+    function removerDivida(index) {
+      dividas.splice
